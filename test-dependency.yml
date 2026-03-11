@@ -1,0 +1,21 @@
+name: "Test: Dependency Conflict"
+
+on:
+  workflow_dispatch:
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install conflicting dependencies
+        run: pip install -r requirements-conflict.txt
+
+      - name: Run application
+        run: python -c "import flask; import django; print('Both imported successfully')"

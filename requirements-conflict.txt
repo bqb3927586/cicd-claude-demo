@@ -1,0 +1,8 @@
+# Intentionally conflicting dependencies for CI testing
+# numpy 1.21 requires Python <3.11, but we run on 3.11
+# This creates a ResolutionImpossible error
+numpy==1.21.0
+pandas==2.2.0
+# pandas 2.2 requires numpy>=1.23, conflicts with numpy==1.21.0
+scipy==1.14.0
+# scipy 1.14 also requires numpy>=1.23.5

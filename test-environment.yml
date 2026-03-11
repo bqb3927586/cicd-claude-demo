@@ -1,0 +1,26 @@
+name: "Test: Environment Issue"
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check external service
+        run: python scripts/check_service.py
+
+      - name: Install obscure system package
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libfantasy-nonexistent-dev
+
+      - name: Run application
+        run: python src/app.py --mode production

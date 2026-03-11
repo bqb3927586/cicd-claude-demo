@@ -1,0 +1,38 @@
+name: "Test: Config Issue"
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Configure credentials
+        run: |
+          echo "Setting up deploy credentials..."
+          if [ -z "$DEPLOY_TOKEN" ]; then
+            echo "::error::DEPLOY_TOKEN secret is not configured!"
+            echo "Error: DEPLOY_TOKEN is empty or not set. Please add this secret in repo Settings > Secrets."
+            exit 1
+          fi
+          echo "Token configured successfully"
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN_THAT_DOES_NOT_EXIST }}
+
+      - name: Deploy to staging
+        run: |
+          echo "Deploying with token..."
+          curl -sf -H "Authorization: Bearer $DEPLOY_TOKEN" \
+            https://api.staging.example.com/deploy || {
+              echo "::error::Deployment failed - authentication error"
+              exit 1
+            }
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN_THAT_DOES_NOT_EXIST }}
